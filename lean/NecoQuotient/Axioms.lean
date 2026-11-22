@@ -3,6 +3,7 @@ import NecoQuotient.Congruence
 import NecoQuotient.Bisimulation
 import NecoQuotient.Judgment
 import NecoQuotient.Blocks
+import NecoQuotient.Application
 import NecoQuotient.Refinement
 import NecoQuotient.Certificate
 import NecoQuotient.Guards
@@ -181,5 +182,22 @@ namespace NecoQuotient
 #guard_msgs in #print axioms NecoQuotient.judgeErasure_rejected_iff
 /-- info: 'NecoQuotient.judgeErasure_irrecoverable_scope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms NecoQuotient.judgeErasure_irrecoverable_scope
+/-- info: 'NecoQuotient.judgeErasureBy_ofLiveSet' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.judgeErasureBy_ofLiveSet
+/-- info: 'NecoQuotient.judgeErasureBy_dematerialize_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.judgeErasureBy_dematerialize_iff
+
+/-- info: 'NecoQuotient.apply_value_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.apply_value_iff
+/-- info: 'NecoQuotient.apply_residual_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.apply_residual_iff
+/-- info: 'NecoQuotient.apply_congr' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.apply_congr
+/-- info: 'NecoQuotient.apply_congr_obsEquiv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NecoQuotient.apply_congr_obsEquiv
+/-- info: 'NecoQuotient.blocks_region_classBlock' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.blocks_region_classBlock
+/-- info: 'NecoQuotient.keyedBlocksOf_ok_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.keyedBlocksOf_ok_iff
 
 end NecoQuotient

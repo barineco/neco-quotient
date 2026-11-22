@@ -9,6 +9,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2fd1c6bfc23d5f7f024e9c62a947a014d6307239fa362ac2a05765edc1afe06"
 
 [[package]]
+name = "neco-quotient-application"
+version = "0.1.0"
+
+[[package]]
 name = "neco-quotient-certificate"
 version = "0.2.0"
 
@@ -16,8 +20,11 @@ version = "0.2.0"
 name = "neco-quotient-comparison-tests"
 version = "0.0.0"
 dependencies = [
+ "neco-json",
+ "neco-quotient-application",
  "neco-quotient-certificate",
  "neco-quotient-encoding",
+ "neco-quotient-retention",
 ]
 
 [[package]]
@@ -30,7 +37,7 @@ dependencies = [
 
 [[package]]
 name = "neco-quotient-retention"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "neco-sha2"

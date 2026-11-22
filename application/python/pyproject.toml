@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neco-quotient-application"
+version = "0.1.0"
+description = "鍵による有限の表で商上の適用を行い、範囲の外の入力には residual を返す"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+
+[project.urls]
+Repository = "https://github.com/barineco/neco-quotient"
+
+[tool.setuptools]
+packages = ["neco_quotient_application"]
+
+[tool.mypy]
+strict = true

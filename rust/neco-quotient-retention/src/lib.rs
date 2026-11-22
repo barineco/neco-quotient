@@ -55,9 +55,76 @@ pub enum ErasureDecision<I, B, K, W, O> {
     Rejected(MissingInput),
 }
 
+pub trait LiveMembership<I, B> {
+    fn active_basis(&self, basis: &B) -> bool;
+    fn branch_root(&self, target: &I) -> bool;
+    fn future_use(&self, target: &I) -> bool;
+    fn outstanding_effect(&self, target: &I) -> bool;
+    fn outstanding_signal(&self, target: &I) -> bool;
+}
+
+impl<I: Eq, B: Eq> LiveMembership<I, B> for LiveSet<I, B> {
+    fn active_basis(&self, basis: &B) -> bool {
+        self.active_bases.contains(basis)
+    }
+    fn branch_root(&self, target: &I) -> bool {
+        self.branch_roots.contains(target)
+    }
+    fn future_use(&self, target: &I) -> bool {
+        self.future_uses.contains(target)
+    }
+    fn outstanding_effect(&self, target: &I) -> bool {
+        self.outstanding_effects.contains(target)
+    }
+    fn outstanding_signal(&self, target: &I) -> bool {
+        self.outstanding_signals.contains(target)
+    }
+}
+
+pub struct LiveFns<FB, FR, FF, FE, FS> {
+    pub active_basis: FB,
+    pub branch_root: FR,
+    pub future_use: FF,
+    pub outstanding_effect: FE,
+    pub outstanding_signal: FS,
+}
+
+impl<I, B, FB, FR, FF, FE, FS> LiveMembership<I, B> for LiveFns<FB, FR, FF, FE, FS>
+where
+    FB: Fn(&B) -> bool,
+    FR: Fn(&I) -> bool,
+    FF: Fn(&I) -> bool,
+    FE: Fn(&I) -> bool,
+    FS: Fn(&I) -> bool,
+{
+    fn active_basis(&self, basis: &B) -> bool {
+        (self.active_basis)(basis)
+    }
+    fn branch_root(&self, target: &I) -> bool {
+        (self.branch_root)(target)
+    }
+    fn future_use(&self, target: &I) -> bool {
+        (self.future_use)(target)
+    }
+    fn outstanding_effect(&self, target: &I) -> bool {
+        (self.outstanding_effect)(target)
+    }
+    fn outstanding_signal(&self, target: &I) -> bool {
+        (self.outstanding_signal)(target)
+    }
+}
+
 pub fn judge_erasure<I: Eq + Clone, B: Eq + Clone, K, W, O: Eq + Clone>(
     request: ErasureRequest<I, B, O>,
     live: &LiveSet<I, B>,
+    recoverability: Option<Recoverability<K, W>>,
+) -> ErasureDecision<I, B, K, W, O> {
+    judge_erasure_by(request, live, recoverability)
+}
+
+pub fn judge_erasure_by<I: Clone, B: Clone, K, W, O: Eq + Clone, M: LiveMembership<I, B>>(
+    request: ErasureRequest<I, B, O>,
+    live: &M,
     recoverability: Option<Recoverability<K, W>>,
 ) -> ErasureDecision<I, B, K, W, O> {
     let recoverability = match recoverability {
@@ -76,20 +143,20 @@ pub fn judge_erasure<I: Eq + Clone, B: Eq + Clone, K, W, O: Eq + Clone>(
 
     let mut reasons = Vec::new();
     if let Some(basis) = target_basis {
-        if live.active_bases.contains(&basis) {
+        if live.active_basis(&basis) {
             reasons.push(RetentionReason::ActiveBasis(basis));
         }
     }
-    if live.branch_roots.contains(&target) {
+    if live.branch_root(&target) {
         reasons.push(RetentionReason::BranchRoot(target.clone()));
     }
-    if live.future_uses.contains(&target) {
+    if live.future_use(&target) {
         reasons.push(RetentionReason::FutureUse(target.clone()));
     }
-    if live.outstanding_effects.contains(&target) {
+    if live.outstanding_effect(&target) {
         reasons.push(RetentionReason::OutstandingEffect(target.clone()));
     }
-    if live.outstanding_signals.contains(&target) {
+    if live.outstanding_signal(&target) {
         reasons.push(RetentionReason::OutstandingSignal(target.clone()));
     }
     if matches!(recoverability, Recoverability::ExternalReobservation) {

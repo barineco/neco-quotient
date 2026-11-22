@@ -241,4 +241,124 @@ theorem judgeErasure_irrecoverable_scope {I B K W O : Type} [DecidableEq I] [Dec
   intro o ho hdem
   exact hall (.observationNotPreserved o) ⟨rfl, hw ▸ ho, hdem⟩
 
+structure LiveMembership (I B : Type) where
+  activeBasis : B → Bool
+  branchRoot : I → Bool
+  futureUse : I → Bool
+  outstandingEffect : I → Bool
+  outstandingSignal : I → Bool
+
+def LiveMembership.ofLiveSet {I B : Type} [DecidableEq I] [DecidableEq B] (live : LiveSet I B) : LiveMembership I B where
+  activeBasis := fun b => decide (b ∈ live.activeBases)
+  branchRoot := fun i => decide (i ∈ live.branchRoots)
+  futureUse := fun i => decide (i ∈ live.futureUses)
+  outstandingEffect := fun i => decide (i ∈ live.outstandingEffects)
+  outstandingSignal := fun i => decide (i ∈ live.outstandingSignals)
+
+def retentionReasonsBy {I B K W O : Type} [DecidableEq O] (req : ErasureRequest I B O) (live : LiveMembership I B) (r : Recoverability K W) : List (RetentionReason I B O) :=
+  (match req.targetBasis with
+    | some basis => if live.activeBasis basis then [.activeBasis basis] else []
+    | none => [])
+  ++ (if live.branchRoot req.target then [.branchRoot req.target] else [])
+  ++ (if live.futureUse req.target then [.futureUse req.target] else [])
+  ++ (if live.outstandingEffect req.target then [.outstandingEffect req.target] else [])
+  ++ (if live.outstandingSignal req.target then [.outstandingSignal req.target] else [])
+  ++ (match r with
+    | .externalReobservation => [.externalReobservation]
+    | .irrecoverable =>
+      (req.removedObservations.filter (fun o => decide (o ∈ req.preservedObservations))).map
+        (fun o => RetentionReason.observationNotPreserved o)
+    | _ => [])
+
+def decideWithBy {I B K W O : Type} [DecidableEq O] (req : ErasureRequest I B O) (live : LiveMembership I B) (r : Recoverability K W) : ErasureDecision I B K W O :=
+  match retentionReasonsBy req live r with
+  | [] => .dematerialize { target := req.target, recoverability := r, removedObservations := req.removedObservations }
+  | reason :: reasons => .retain (reason :: reasons)
+
+def judgeErasureBy {I B K W O : Type} [DecidableEq O] (req : ErasureRequest I B O) (live : LiveMembership I B) (rec : Option (Recoverability K W)) : ErasureDecision I B K W O :=
+  match rec, req.removedObservations with
+  | none, _ => .rejected .recoverabilityUnknown
+  | some .irrecoverable, [] => .rejected .removedObservationsUndeclared
+  | some r, _ => decideWithBy req live r
+
+theorem judgeErasureBy_ofLiveSet {I B K W O : Type} [DecidableEq I] [DecidableEq B] [DecidableEq O]
+    (req : ErasureRequest I B O) (live : LiveSet I B) (rec : Option (Recoverability K W)) :
+    judgeErasureBy req (LiveMembership.ofLiveSet live) rec = judgeErasure req live rec := by
+  have h : ∀ r : Recoverability K W, retentionReasonsBy req (LiveMembership.ofLiveSet live) r = retentionReasons req live r := by
+    intro r
+    simp [retentionReasonsBy, retentionReasons, LiveMembership.ofLiveSet]
+  have hd : ∀ r : Recoverability K W, decideWithBy req (LiveMembership.ofLiveSet live) r = decideWith req live r := by
+    intro r
+    unfold decideWithBy decideWith
+    rw [h r]
+  unfold judgeErasureBy judgeErasure
+  split <;> simp [hd]
+
+theorem judgeErasureBy_dematerialize_iff {I B K W O : Type} [DecidableEq O]
+    (req : ErasureRequest I B O) (live : LiveMembership I B) (rec : Option (Recoverability K W)) :
+    (∃ w, judgeErasureBy req live rec = .dematerialize w) ↔
+      (InputsComplete req rec
+        ∧ (∀ basis, req.targetBasis = some basis → live.activeBasis basis = false)
+        ∧ live.branchRoot req.target = false
+        ∧ live.futureUse req.target = false
+        ∧ live.outstandingEffect req.target = false
+        ∧ live.outstandingSignal req.target = false
+        ∧ rec ≠ some .externalReobservation
+        ∧ (rec = some .irrecoverable → ∀ o, o ∈ req.removedObservations → o ∉ req.preservedObservations)) := by
+  have hnil : ∀ r : Recoverability K W, retentionReasonsBy req live r = [] ↔
+      ((∀ basis, req.targetBasis = some basis → live.activeBasis basis = false)
+        ∧ live.branchRoot req.target = false
+        ∧ live.futureUse req.target = false
+        ∧ live.outstandingEffect req.target = false
+        ∧ live.outstandingSignal req.target = false
+        ∧ (r = .externalReobservation → False)
+        ∧ (r = .irrecoverable → ∀ o, o ∈ req.removedObservations → o ∉ req.preservedObservations)) := by
+    intro r
+    unfold retentionReasonsBy
+    cases r <;> cases hb : req.targetBasis <;>
+      simp [List.append_eq_nil_iff, List.filter_eq_nil_iff]
+  have hdm : ∀ r : Recoverability K W, (∃ w, decideWithBy req live r = .dematerialize w) ↔ retentionReasonsBy req live r = [] := by
+    intro r
+    unfold decideWithBy
+    split
+    · rename_i hl
+      simp [hl]
+    · rename_i x xs hl
+      simp [hl]
+  cases rec with
+  | none => simp [judgeErasureBy, InputsComplete]
+  | some r =>
+    by_cases h : InputsComplete req (some r)
+    · have hj : judgeErasureBy req live (some r) = decideWithBy req live r := by
+        cases r with
+        | irrecoverable =>
+          have hne := h.2 rfl
+          cases hr : req.removedObservations with
+          | nil => exact absurd hr hne
+          | cons x xs => simp [judgeErasureBy, hr]
+        | source k => simp [judgeErasureBy]
+        | checkpoint c w => simp [judgeErasureBy]
+        | replay d => simp [judgeErasureBy]
+        | externalReobservation => simp [judgeErasureBy]
+      rw [hj, hdm, hnil]
+      simp only [ne_eq, Option.some.injEq]
+      constructor
+      · intro hh
+        exact ⟨h, hh.1, hh.2.1, hh.2.2.1, hh.2.2.2.1, hh.2.2.2.2.1, hh.2.2.2.2.2.1, hh.2.2.2.2.2.2⟩
+      · intro hh
+        exact ⟨hh.2.1, hh.2.2.1, hh.2.2.2.1, hh.2.2.2.2.1, hh.2.2.2.2.2.1, hh.2.2.2.2.2.2.1, hh.2.2.2.2.2.2.2⟩
+    · have hm : ∃ m, judgeErasureBy req live (some r) = .rejected m := by
+        cases r with
+        | irrecoverable =>
+          cases hr : req.removedObservations with
+          | nil => exact ⟨.removedObservationsUndeclared, by simp [judgeErasureBy, hr]⟩
+          | cons x xs => exact absurd ⟨⟨_, rfl⟩, fun _ => by simp [hr]⟩ h
+        | source k => exact absurd ⟨⟨_, rfl⟩, fun h' => by cases h'⟩ h
+        | checkpoint c w => exact absurd ⟨⟨_, rfl⟩, fun h' => by cases h'⟩ h
+        | replay d => exact absurd ⟨⟨_, rfl⟩, fun h' => by cases h'⟩ h
+        | externalReobservation => exact absurd ⟨⟨_, rfl⟩, fun h' => by cases h'⟩ h
+      obtain ⟨m, hm⟩ := hm
+      rw [hm]
+      exact ⟨fun ⟨_, hw⟩ => (by simp at hw), fun hh => absurd hh.1 h⟩
+
 end NecoQuotient

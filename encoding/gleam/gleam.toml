@@ -1,0 +1,12 @@
+name = "neco_quotient_encoding"
+version = "0.1.0"
+description = "正規 JSON の符号化・復号と SHA-256 ハッシュ値"
+licences = ["MIT"]
+repository = { type = "github", user = "barineco", repo = "neco-quotient", path = "encoding/gleam" }
+target = "erlang"
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+gleam_crypto = ">= 1.0.0 and < 2.0.0"
+
+[dev-dependencies]

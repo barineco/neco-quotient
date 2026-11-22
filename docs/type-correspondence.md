@@ -56,28 +56,28 @@ Lean の規則の表は、規則のリビジョンと規則の組からなるリ
 | `E` | 証拠 |
 | `P` | 来歴 |
 
-規則のリビジョンは文字列の欄で表されます。主要な型と型引数の対応:
+規則のリビジョンは文字列のフィールドで表されます。主要な型と型引数の対応:
 
 | 型 | 型引数 |
 |---|---|
-| SourceRef | S, Rev |
-| Certificate | S, Rev, C, Obs, R, E |
-| Expected | S, Rev, C, Obs, R |
-| Rule | S, Rev, C, Obs, E |
-| RuleTable | S, Rev, C, Obs, E |
-| Checked | S, Rev, C, Obs, R, E |
-| Mismatch | P |
+| `SourceRef` | `S, Rev` |
+| `Certificate` | `S, Rev, C, Obs, R, E` |
+| `Expected` | `S, Rev, C, Obs, R` |
+| `Rule` | `S, Rev, C, Obs, E` |
+| `RuleTable` | `S, Rev, C, Obs, E` |
+| `Checked` | `S, Rev, C, Obs, R, E` |
+| `Mismatch` | `P` |
 
 Gleam は型引数を小文字で表し、同じ順序を使います。
 
-## 欄名
+## フィールド名
 
-欄名には二つの形式があります。
+フィールド名には二つの形式があります。
 
-- camelCase: Lean, TypeScript, Java
-- snake_case: Rust, Python, Gleam
+- `camelCase`: Lean, TypeScript, Java
+- `snake_case`: Rust, Python, Gleam
 
-| 関係 | camelCase | snake_case |
+| 関係 | `camelCase` | `snake_case` |
 |---|---|---|
 | 規則のリビジョン | `ruleRevision` | `rule_revision` |
 | 入力の識別子 | `identity` | `identity` |
@@ -118,7 +118,7 @@ TypeScript では、`kind` の値で二つの範囲を区別します。
 
 - Lean: `runtime` または `encoding`
 - TypeScript: `runtime` または `encoding`
-- Rust: 構築子の payload
-- Java: 構築子の payload
+- Rust: 構築子のペイロード
+- Java: 構築子のペイロード
 - Python: 各クラスの `name`
-- Gleam: 構築子の payload
+- Gleam: 構築子のペイロード

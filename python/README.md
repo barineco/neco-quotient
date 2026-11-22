@@ -1,6 +1,6 @@
 # neco-quotient-certificate ( Python )
 
-証明書を期待値と照合する Python の package です。
+証明書を期待値と照合する Python のパッケージです。
 
 照合の条件は [docs/certificate.md](../docs/certificate.md) に記載されています。
 
@@ -66,7 +66,7 @@ else:
 
 ## Python での表し方
 
-照合と表の構築の結果は和で表され、`isinstance` で区別します。
+照合と表の構築の結果は直和型で表され、`isinstance` で区別します。
 
 - 照合: `Checked` または `Mismatch`
 - 表の構築 `RuleTable.of`: 表または `DuplicateRule`

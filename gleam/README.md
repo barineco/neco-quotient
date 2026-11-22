@@ -1,6 +1,6 @@
 # neco_quotient_certificate ( Gleam )
 
-証明書を期待値と照合する Gleam の package です。
+証明書を期待値と照合する Gleam のパッケージです。
 
 照合の条件は [docs/certificate.md](../docs/certificate.md) に記載されています。
 
@@ -10,7 +10,7 @@
 - 実行時の依存: `gleam_stdlib` のみ
 - 動作を確かめたバージョン: Gleam 1.19.1、Erlang/OTP 29
 
-リポジトリを取得し、利用する側の `gleam.toml` にパスで指定します。
+リポジトリを取得し、利用するプロジェクトの `gleam.toml` にパスで指定します。
 
 ```sh
 git clone https://github.com/barineco/neco-quotient.git
@@ -93,7 +93,7 @@ pub fn main() {
 }
 ```
 
-例では、整数 `3` を観測の値として使います。この値から観測関数族を得る対応は、利用する側が定めます。
+例では、整数 `3` を観測の値として使います。この値から観測関数族を得る対応は、呼び出し元が定めます。
 
 ## Gleam での表し方
 

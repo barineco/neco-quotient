@@ -5,5 +5,8 @@ edition = "2021"
 publish = false
 
 [dev-dependencies]
+neco-json = "0.1.3"
 neco-quotient-certificate = { path = "../neco-quotient-certificate" }
 neco-quotient-encoding = { path = "../neco-quotient-encoding" }
+neco-quotient-retention = { path = "../neco-quotient-retention" }
+neco-quotient-application = { path = "../neco-quotient-application" }

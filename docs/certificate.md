@@ -14,7 +14,7 @@
 | `residuals` | 照合後も区別として保持する値の集合 |
 | `evidence` | 射影ダイジェストの再計算に用いる証拠 |
 
-照合する側は、以上の証明書から `evidence` を除いたフィールドを持つ期待値 `Expected` を与えます。
+検証を行う呼び出し元は、以上の証明書からダイジェストと証拠を除いた 5 項目を持つ期待値 `Expected` を与えます。
 
 ## 観測
 
@@ -68,7 +68,7 @@ $$
 
 ## 外部入力を取得した場合
 
-外部入力の取得は `resolver` が担い、証明書の `SourceRef` から内容と参照を返します。照合時は、証明書と取得結果について、参照の一致および再計算された射影ダイジェストの一致を検証します。
+外部入力の取得は `Resolver` が担い、証明書の `SourceRef` から内容と参照を返します。照合時は、証明書と取得結果について、参照の一致および再計算された射影ダイジェストの一致を検証します。
 
 取得が失敗した場合、または取得した後の照合が失敗した場合は `ResolvedAdmitFailure` が返されます。どちらの場合も、入力の参照と来歴は保持されます。
 
@@ -86,14 +86,14 @@ $$
 
 | 文字 | 表現 |
 |---|---|
-| `"` (引用符) | `\"` |
-| `\` (逆斜線) | `\\` |
-| U+0008 (バックスペース) | `\b` |
-| U+000C (フォームフィード) | `\f` |
-| U+000A (改行) | `\n` |
-| U+000D (復帰) | `\r` |
-| U+0009 (タブ) | `\t` |
-| その他の U+0000〜U+001F | `\uXXXX` (小文字4桁) |
+| `"` ( 引用符 ) | `\"` |
+| `\` ( 逆斜線 ) | `\\` |
+| U+0008 ( バックスペース ) | `\b` |
+| U+000C ( フォームフィード ) | `\f` |
+| U+000A ( 改行 ) | `\n` |
+| U+000D ( 復帰 ) | `\r` |
+| U+0009 ( タブ ) | `\t` |
+| その他の U+0000〜U+001F | `\uXXXX` ( 小文字 4 桁 ) |
 | U+0020 以上 | UTF-8 のまま |
 
 ### 正規化された例
@@ -112,7 +112,21 @@ $$
 
 残余は重複を除いて正規のバイト列の昇順で、射影ダイジェストは射影の名前をキーとするオブジェクトでキーを UTF-8 のバイト列の順にそれぞれ並べます。証明書のハッシュ値は、この正規形のバイト列に SHA-256 を適用した値です。
 
+### 言語ごとの実装
+
+符号化は、証明書の照合とは別のパッケージとして五つの言語で提供しています。各パッケージは同じ関数と型を持ち、関数と型の名前は各言語の命名の慣例だけが異なります。Rust の符号化と同じ入力から、同じ正規のバイト列と同じ失敗が得られます。実装と使用例は、各パッケージの README に記載されています。
+
+| 言語 | パッケージ | 正規のバイト列を作る関数 |
+|---|---|---|
+| Rust | [`neco-quotient-encoding`](../rust/neco-quotient-encoding) | `canonical_bytes` |
+| Python | [`neco-quotient-encoding`](../encoding/python) | `canonical_bytes` |
+| TypeScript | [`neco-quotient-encoding`](../encoding/typescript) | `canonicalBytes` |
+| Java | [`neco.quotient.encoding`](../encoding/java) | `Encoding.canonicalBytes` |
+| Gleam | [`neco_quotient_encoding`](../encoding/gleam) | `canonical_bytes` |
+
+復号は各言語で `decode_canonical` に当たる関数が担い、Gleam ではモジュール `neco_quotient_encoding/canonical` にあります。五言語の結果の一致は、[`comparison/canonical-encoding`](../comparison/canonical-encoding/README.md) の共通の事例で確かめます。
+
 ## 関連
 
 - 各言語の型と失敗の対応: [五言語の対応](languages.md)
-- 符号化の実装: [`neco-quotient-encoding`](../rust/neco-quotient-encoding)
+- 符号化の五言語の実装: [言語ごとの実装](#言語ごとの実装)

@@ -1,0 +1,11 @@
+name = "neco_quotient_retention"
+version = "0.1.0"
+description = "宣言した利用、復元手段、観測から対象データの保持か実体化解除かを判定する"
+licences = ["MIT"]
+repository = { type = "github", user = "barineco", repo = "neco-quotient", path = "retention/gleam" }
+target = "erlang"
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+
+[dev-dependencies]

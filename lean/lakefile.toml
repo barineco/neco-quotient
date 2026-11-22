@@ -1,5 +1,5 @@
 name = "NecoQuotient"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["NecoQuotient", "Comparison"]
 
 [[lean_lib]]
@@ -17,3 +17,11 @@ root = "Comparison.Main"
 [[lean_exe]]
 name = "refinement_compare"
 root = "Comparison.RefinementMain"
+
+[[lean_exe]]
+name = "retention_compare"
+root = "Comparison.RetentionMain"
+
+[[lean_exe]]
+name = "application_compare"
+root = "Comparison.ApplicationMain"

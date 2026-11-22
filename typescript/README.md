@@ -15,7 +15,7 @@ npm install
 npm run build
 ```
 
-利用する側のプロジェクトでは、ビルドしたディレクトリをパスで指定します。
+利用するプロジェクトでは、ビルドしたディレクトリをパスで指定します。
 
 ```bash
 npm install ../neco-quotient/typescript

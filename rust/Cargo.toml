@@ -3,6 +3,7 @@ members = [
     "neco-quotient-encoding",
     "neco-quotient-certificate",
     "neco-quotient-retention",
+    "neco-quotient-application",
     "neco-quotient-comparison-tests",
 ]
 resolver = "2"

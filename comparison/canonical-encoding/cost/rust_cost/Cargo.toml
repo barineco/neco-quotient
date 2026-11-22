@@ -1,0 +1,17 @@
+[package]
+name = "canonical_encoding_cost"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+neco-quotient-encoding = { path = "../../../../rust/neco-quotient-encoding" }
+
+[profile.release]
+opt-level = 3

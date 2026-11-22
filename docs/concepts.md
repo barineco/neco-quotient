@@ -96,9 +96,9 @@ neco-quotient では、処理の種類に応じて必要な区別を指定しま
 
 | 概念 | 表現 | 検証 |
 |---|---|---|
-| 観測関数族 $D$ | 証明書の `observations` ([証明書 § 観測](certificate.md#観測)) | `observations` の条件で期待値と一致すること。値から観測関数族を得る対応は、型の所有者が定める |
-| 射影 $\pi_D$ で取り出した内容 | 証明書の `digests` ([証明書 § 射影ダイジェスト](certificate.md#射影ダイジェスト)) | `digest` の条件で、証拠から再計算した値と一致すること |
-| 商の上でも残す区別 | 証明書の `residuals` ([証明書 § 残余](certificate.md#残余)) | `residual` の条件で、期待値と要素の所属が一致すること |
+| 観測関数族 $D$ | 証明書の `observations` ( [証明書 § 観測](certificate.md#観測) ) | `observations` の条件で期待値と一致すること。値から観測関数族を得る対応は、型の所有者が定める |
+| 射影 $\pi_D$ で取り出した内容 | 証明書の `digests` ( [証明書 § 射影ダイジェスト](certificate.md#射影ダイジェスト) ) | `digest` の条件で、証拠から再計算した値と一致すること |
+| 商の上でも残す区別 | 証明書の `residuals` ( [証明書 § 残余](certificate.md#残余) ) | `residual` の条件で、期待値と要素の所属が一致すること |
 | 合同 | `Congruence` モジュール | Lean の定理による、商の上の写像と可換図式の証明 |
-| 双模倣 | `Bisimulation` と `BisimRule` のモジュール | Lean の定理による証明。実行時は、証明書の鍵と入力の対応を検査する |
+| 双模倣 | `Bisimulation` と `BisimRule` のモジュール | Lean の定理による証明。鍵と入力の対応を検査する定義は Lean にのみ配置 |
 | 精密化可能性 | `Refinement` モジュールと、Rust の `VerifiedRefinement` | Lean の定理による、確定済みの判定が精密化の後も保たれることの証明 |

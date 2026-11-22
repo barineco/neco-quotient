@@ -4,7 +4,7 @@ neco-quotient の定義と定理を検証する Lean 4 プロジェクトです�
 
 ## 必要な環境
 
-- Lean: `lean-toolchain` に記載のバージョン (v4.32.1)
+- Lean: `lean-toolchain` に記載のバージョン ( v4.32.1 )
 
 `elan` を導入していれば、このディレクトリで `lake` を実行したときに記載のバージョンが選択されます。
 
@@ -22,7 +22,7 @@ lake build
 
 ## 他の Lean プロジェクトからの利用
 
-利用する側の `lakefile.toml` にこのディレクトリを依存として追加し、`rev` には利用するコミットを指定します。
+利用するプロジェクトの `lakefile.toml` にこのディレクトリを依存として追加し、`rev` には利用するコミットを指定します。
 
 ```toml
 [[require]]
@@ -32,7 +32,7 @@ rev = "<commit>"
 subDir = "lean"
 ```
 
-利用する側の Lean のバージョンは、`lean-toolchain` の記載と揃える必要があります。モジュールは個別に読み込むことも、`import NecoQuotient` で全てを読み込むことも可能です。
+利用するプロジェクトの Lean のバージョンは、`lean-toolchain` の記載と揃える必要があります。モジュールは個別に読み込むことも、`import NecoQuotient` で全てを読み込むことも可能です。
 
 証明書と期待値を作って照合し、六つの一致条件から照合の成功を定理 `admit_complete` で導く例:
 
@@ -82,9 +82,13 @@ example : ∃ k, admit (P := String) certificate expected recompute "caller" = .
 | `NecoQuotient` | ライブラリ | 定義と定理 |
 | `Comparison` | ライブラリ | 言語間の比較で使う事例の読み込み、正規 JSON、SHA-256 |
 | `certificate_compare` | 実行ファイル | 比較事例に Lean の照合を適用する |
-| `refinement_compare` | 実行ファイル | 精密化の判定の状態の比較事例に Lean の比較を適用する |
+| `refinement_compare` | 実行ファイル | 精密化の判定の状態の比較事例に Lean の判定を適用して結果を比べる |
+| `retention_compare` | 実行ファイル | 保持判定の比較事例に Lean の判定を適用する |
+| `application_compare` | 実行ファイル | 商上の適用の比較事例に Lean の構築と適用を実行する |
 
 比較事例を再生成する手順は、各事例の README にあります。
 
 - 証明書の照合: [comparison/certificate-admit/README.md](../comparison/certificate-admit/README.md)
 - 精密化の判定の状態: [comparison/refinement-outcome/README.md](../comparison/refinement-outcome/README.md)
+- 保持の判定: [comparison/retention-judgment/README.md](../comparison/retention-judgment/README.md)
+- 商上の適用: [comparison/quotient-application/README.md](../comparison/quotient-application/README.md)

@@ -15,7 +15,7 @@ javac -d build/classes $(find src/main -name '*.java')
 jar --create --file build/neco-quotient.jar -C build/classes .
 ```
 
-利用する側は、作った JAR をクラスパスに加えます。
+利用時は、作った JAR をクラスパスに加えます。
 
 ## 使用例
 
@@ -74,8 +74,8 @@ public final class Example {
 ```
 
 ```sh
-javac -cp neco-quotient.jar Example.java
-java -cp neco-quotient.jar:. Example
+javac -cp build/neco-quotient.jar Example.java
+java -cp build/neco-quotient.jar:. Example
 ```
 
 実行結果:
@@ -86,7 +86,7 @@ accepted: {evidence=ProjectionDigest[digest=digest-of-x, scope=CrossLanguage[pay
 
 ## Java での表し方
 
-照合の結果は sealed インターフェース `Result` で表されます。
+照合の結果は `sealed` インターフェース `Result` で表されます。
 
 - 成功: `Result.Accepted`
 - 失敗: `Result.Rejected`
@@ -95,7 +95,7 @@ accepted: {evidence=ProjectionDigest[digest=digest-of-x, scope=CrossLanguage[pay
 
 ## 検査
 
-標準のアサーションを使うため、`-ea` を付けて起動します。
+テストを実行する際は、標準のアサーションを有効にするため、`-ea` を付けて起動します。
 
 ```sh
 cd java

@@ -7,13 +7,17 @@
 | 証明書の照合 | [rust/neco-quotient-certificate](rust/neco-quotient-certificate) |
 | データの保持の要否判定 | [rust/neco-quotient-retention](rust/neco-quotient-retention) |
 | 証明書の通信形式の正規化と復号 | [rust/neco-quotient-encoding](rust/neco-quotient-encoding) |
+| 商上の適用 | [rust/neco-quotient-application](rust/neco-quotient-application) |
 | 定義と定理の検証 | [lean/](lean) |
+
+上記の 4 機能には Python、TypeScript、Java、Gleam の実装もあります。各言語の配置は [五言語の対応](docs/languages.md) にあります。
 
 ## 詳細文書
 
 - [観測関数族と商](docs/concepts.md): 観測尺度との関係と保証する性質
-- [証明書](docs/certificate.md): 構造、照合、JSON 形式
+- [証明書](docs/certificate.md): 構造、照合、JSON 形式、符号化の各言語の実装
 - [保持の判定](docs/retention.md): 保持の要否を決める条件、判定の入力と結果
+- [商上の適用](docs/application.md): 鍵による表、範囲の外の入力の扱い
 - [Lean の定義と定理](docs/lean.md): 定理が保証する範囲
 - [五言語の対応](docs/languages.md): 各実装に共通する規約
 

@@ -1,0 +1,17 @@
+[package]
+name = "quotient_application_cost"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+neco-quotient-application = { path = "../../../../rust/neco-quotient-application" }
+
+[profile.release]
+opt-level = 3

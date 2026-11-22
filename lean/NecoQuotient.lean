@@ -4,6 +4,7 @@ import NecoQuotient.Bisimulation
 import NecoQuotient.BisimRule
 import NecoQuotient.Judgment
 import NecoQuotient.Blocks
+import NecoQuotient.Application
 import NecoQuotient.Refinement
 import NecoQuotient.Certificate
 import NecoQuotient.Resolver
