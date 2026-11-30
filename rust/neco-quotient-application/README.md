@@ -1,6 +1,6 @@
 # neco-quotient-application
 
-鍵による有限の表で商上の適用を行い、範囲外の入力には範囲外の値 ( `residual` ) を返す crate です。
+鍵による有限の表で商上の適用を行い、範囲外の入力には残余 ( `residual` ) を返す crate です。
 
 ## 公開 API
 

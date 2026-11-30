@@ -1,6 +1,6 @@
 # neco-quotient-application ( Python )
 
-鍵による有限の表で商上の適用を行い、範囲外の入力には範囲外の値 ( `residual` ) を返す Python のパッケージです。
+鍵による有限の表で商上の適用を行い、範囲外の入力には残余 ( `residual` ) を返す Python のパッケージです。
 
 適用の意味は [docs/application.md](../../docs/application.md) に記載されています。
 

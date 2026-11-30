@@ -1,6 +1,6 @@
 # neco-quotient-application ( Java )
 
-鍵による有限の表で商上の適用を行い、範囲外の入力には範囲外の値 ( `residual` ) を返す Java のパッケージです。
+鍵による有限の表で商上の適用を行い、範囲外の入力には残余 ( `residual` ) を返す Java のパッケージです。
 
 適用の意味は [docs/application.md](../../docs/application.md) に記載されています。Java 21 以降で動作し、依存は標準ライブラリだけです。パッケージ名は `neco.quotient.application` です。
 

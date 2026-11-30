@@ -1,6 +1,6 @@
 # neco_quotient_application ( Gleam )
 
-鍵による有限の表で商上の適用を行い、範囲外の入力には範囲外の値 ( `residual` ) を返す Gleam のパッケージです。
+鍵による有限の表で商上の適用を行い、範囲外の入力には残余 ( `residual` ) を返す Gleam のパッケージです。
 
 適用の意味は [docs/application.md](../../docs/application.md) に記載されています。Erlang ターゲットで動作し、依存は `gleam_stdlib` だけです。
 

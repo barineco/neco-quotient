@@ -10,18 +10,20 @@
 | 商上の適用 | [rust/neco-quotient-application](rust/neco-quotient-application) |
 | 定義と定理の検証 | [lean/](lean) |
 
-上記の 4 機能には Python、TypeScript、Java、Gleam の実装もあります。各言語の配置は [五言語の対応](docs/languages.md) にあります。
+上表の先頭 4 行にある機能には、Python、TypeScript、Java、Gleam の実装もあります。各言語の実装の配置は [docs/languages.md](docs/languages.md) にあります。
 
 ## 詳細文書
 
 - [観測関数族と商](docs/concepts.md): 観測尺度との関係と保証する性質
 - [証明書](docs/certificate.md): 構造、照合、JSON 形式、符号化の各言語の実装
-- [保持の判定](docs/retention.md): 保持の要否を決める条件、判定の入力と結果
+- [保持の判定](docs/retention.md): 要否を決める条件、入力と結果
 - [商上の適用](docs/application.md): 鍵による表、範囲の外の入力の扱い
 - [Lean の定義と定理](docs/lean.md): 定理が保証する範囲
 - [五言語の対応](docs/languages.md): 各実装に共通する規約
 
 ## 検証
+
+Lean の定義と定理のビルド、および Rust 実装のテストは、次のコマンドで実行します。
 
 ```bash
 (cd lean && lake build)

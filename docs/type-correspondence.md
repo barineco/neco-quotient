@@ -1,6 +1,6 @@
 # 言語間の型対応
 
-証明書照合の共通概念を、Lean と五つの実装言語がどの型と識別子で表すかをまとめます。各型が表す関係は、次の文書に記載されています。
+各型が表す関係は、次の文書に記載されています。
 
 - 用語の意味: [terminology.md](terminology.md)
 - 照合の条件: [docs/certificate.md](certificate.md)
