@@ -1,3 +1,6 @@
+use alloc::format;
+use alloc::string::String;
+
 use neco_sha2::{Sha256, MAX_MESSAGE_BYTES};
 
 use crate::failure::{EncodingCondition, EncodingFailure};

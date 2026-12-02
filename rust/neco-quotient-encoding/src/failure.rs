@@ -1,3 +1,8 @@
+use alloc::string::String;
+use alloc::vec;
+use alloc::vec::Vec;
+use core::fmt;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EncodingFailure {
     pub operation: &'static str,
@@ -74,8 +79,8 @@ impl EncodingFailure {
     }
 }
 
-impl std::fmt::Display for EncodingFailure {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl fmt::Display for EncodingFailure {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(formatter, "{}: ", self.operation)?;
         match &self.condition {
             EncodingCondition::NumberNotCanonical { path } => {
@@ -119,4 +124,4 @@ impl std::fmt::Display for EncodingFailure {
     }
 }
 
-impl std::error::Error for EncodingFailure {}
+impl core::error::Error for EncodingFailure {}

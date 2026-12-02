@@ -1,4 +1,7 @@
-use std::collections::BTreeMap;
+use alloc::collections::BTreeMap;
+use alloc::string::{String, ToString};
+use alloc::vec;
+use alloc::vec::Vec;
 
 use neco_json::JsonValue;
 
@@ -23,23 +26,10 @@ pub const EVIDENCE: &str = "evidence";
 const FROM_VALUE: &str = "from_value";
 const TO_VALUE: &str = "to_value";
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum DigestScope {
-    WithinRuntime(String),
-    CrossLanguage(String),
-}
+pub use neco_quotient_certificate::DigestScope;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ProjectionDigestWire {
-    pub digest: String,
-    pub scope: DigestScope,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SourceRefWire {
-    pub identity: String,
-    pub revision: String,
-}
+pub type ProjectionDigestWire = neco_quotient_certificate::ProjectionDigest;
+pub type SourceRefWire = neco_quotient_certificate::SourceRef<String, String>;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct CertificateWire {

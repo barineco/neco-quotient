@@ -6,7 +6,7 @@
 
 ## 導入
 
-リポジトリを git の依存として指定します。Rust 1.82 以降で動作し、標準ライブラリのみを使います。
+リポジトリを git の依存として指定します。Rust 1.82 以降で動作し、外部依存ゼロの `#![no_std]` と `alloc` で構成されています。
 
 ```toml
 [dependencies]
@@ -60,11 +60,6 @@ impl Rule<String, u64, u32, Vec<Observation>, u32> for DemoRule {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let table = RuleTable::new(vec![(
-        "demo@1".to_string(),
-        Box::new(DemoRule)
-            as Box<dyn Rule<String, u64, u32, Vec<Observation>, u32> + Send + Sync>,
-    )])?;
     let source = SourceRef {
         identity: "body".to_string(),
         revision: 7u64,
@@ -87,18 +82,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         residuals: ResidualSet::<String>::new([]),
     };
 
-    let checked = admit(&table, certificate, expected, "caller provenance")?;
+    let checked = {
+        let table = RuleTable::new(vec![(
+            "demo@1".to_string(),
+            Box::new(DemoRule)
+                as Box<dyn Rule<String, u64, u32, Vec<Observation>, u32> + Send + Sync>,
+        )])?;
+        admit(&table, certificate, expected, "caller provenance")?
+    };
+    assert_eq!(checked.rule_revision(), "demo@1");
+    assert_eq!(checked.provenance(), &"caller provenance");
     assert_eq!(checked.recomputed().len(), 2);
     Ok(())
 }
 ```
 
-`Observation` の各値は一つの射影を選び、その列が同一視に用いる観測になります。
+`Observation` の各値は一つの射影を選び、その列が同一視に用いる観測になります。受理済みの値は規則表を解放した後も所有値として保持できます。
 
 ## 主な API
 
 - `RuleTable::new`: 規則の表を作る。同じリビジョンが重複すると `DuplicateRule` を返す
-- `admit`: 証明書を期待値と照合し、`Result<Checked, Mismatch>` を返す
+- `admit`: 証明書を期待値と照合し、照合済みの値または不一致を返す
+- `Checked`: 証明書、期待値、再計算結果、来歴を所有する型。内部表現は非公開であり、`admit` の成功からだけ得られ、分解と読み取りの入口を提供する
 - `Rule`: 射影ダイジェストを再計算する規則のトレイト
 - `VerifiedRefinement`: 精密化の前後の評価を、共通の入力参照に結び付ける
 

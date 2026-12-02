@@ -11,6 +11,7 @@ import NecoQuotient.BisimRule
 import NecoQuotient.Resolver
 import NecoQuotient.RuleTable
 import NecoQuotient.Retention
+import NecoQuotient.Transform
 
 namespace NecoQuotient
 
@@ -199,5 +200,171 @@ namespace NecoQuotient
 #guard_msgs in #print axioms NecoQuotient.blocks_region_classBlock
 /-- info: 'NecoQuotient.keyedBlocksOf_ok_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NecoQuotient.keyedBlocksOf_ok_iff
+
+/-- info: 'NecoQuotient.PreservesOn.refl' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.PreservesOn.refl
+/-- info: 'NecoQuotient.PreservesOn.symm' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.PreservesOn.symm
+/-- info: 'NecoQuotient.PreservesOn.trans' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.PreservesOn.trans
+/-- info: 'NecoQuotient.comp_id_left' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.comp_id_left
+/-- info: 'NecoQuotient.comp_id_right' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.comp_id_right
+/-- info: 'NecoQuotient.comp_assoc_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.comp_assoc_preserves
+/-- info: 'NecoQuotient.andThen_assoc_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.andThen_assoc_preserves
+/-- info: 'NecoQuotient.dispatch_andThen_value_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.dispatch_andThen_value_preserves
+/-- info: 'NecoQuotient.dispatch_select_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.dispatch_select_preserves
+/-- info: 'NecoQuotient.commute_independent_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.commute_independent_preserves
+/-- info: 'NecoQuotient.comp_left_preserves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.comp_left_preserves
+/-- info: 'NecoQuotient.comp_right_preserves' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.comp_right_preserves
+/-- info: 'NecoQuotient.andThen_residual_short_circuit' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.andThen_residual_short_circuit
+/-- info: 'NecoQuotient.preservesOn_iff_obsEquiv' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.preservesOn_iff_obsEquiv
+/-- info: 'NecoQuotient.preservesOn_nontrivial_quotient' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.preservesOn_nontrivial_quotient
+/-- info: 'NecoQuotient.transform_final_observation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.transform_final_observation
+/-- info: 'NecoQuotient.transform_pullback_equiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.transform_pullback_equiv
+/-- info: 'NecoQuotient.dispatch_residual_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NecoQuotient.dispatch_residual_iff
+/-- info: 'NecoQuotient.transform_undetermined_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.transform_undetermined_iff
+/-- info: 'NecoQuotient.transform_refines_determined' does not depend on any axioms -/
+#guard_msgs in #print axioms NecoQuotient.transform_refines_determined
+/-- info: 'NecoQuotient.branch_prune_unsound_without_domain' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NecoQuotient.branch_prune_unsound_without_domain
+/-- info: 'NecoQuotient.determined_to_undetermined_not_preserves' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NecoQuotient.determined_to_undetermined_not_preserves
+
+section TransformTypeChecks
+
+universe u v
+
+example {X Y : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily Y V) (t : FnTerm X Y), PreservesOn W D t t :=
+  PreservesOn.refl
+
+example {X Y : Type u} {V : Type v} {W : X → Prop} {D : ObservationFamily Y V} {t t' : FnTerm X Y} :
+    PreservesOn W D t t' → PreservesOn W D t' t :=
+  PreservesOn.symm
+
+example {X Y : Type u} {V : Type v} {W : X → Prop} {D : ObservationFamily Y V} {t1 t2 t3 : FnTerm X Y} :
+    PreservesOn W D t1 t2 → PreservesOn W D t2 t3 → PreservesOn W D t1 t3 :=
+  PreservesOn.trans
+
+example {X Y : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily Y V) (t : FnTerm X Y), PreservesOn W D (.comp .id t) t :=
+  comp_id_left
+
+example {X Y : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily Y V) (t : FnTerm X Y), PreservesOn W D (.comp t .id) t :=
+  comp_id_right
+
+example {X Y Z U : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily U V) (f : FnTerm X Y) (g : FnTerm Y Z) (h : FnTerm Z U),
+      PreservesOn W D (.comp (.comp f g) h) (.comp f (.comp g h)) :=
+  comp_assoc_preserves
+
+example {X Y Z U R : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily (Applied R U) V)
+      (f : FnTerm X (Applied R Y)) (g : FnTerm Y (Applied R Z)) (h : FnTerm Z (Applied R U)),
+      PreservesOn W D (.andThen (.andThen f g) h) (.andThen f (.andThen g h)) :=
+  andThen_assoc_preserves
+
+example {X Y Z K I : Type u} {V : Type v} [DecidableEq K] :
+    ∀ (W : X → Prop) (D : ObservationFamily (Applied K Z) V) (key : X → K)
+      (table : KeyedBlocks K I) (branch : I → FnTerm X Y) (g : FnTerm Y Z),
+      PreservesOn W D
+        (.andThen (.dispatch key table branch) (.liftValue g))
+        (.dispatch key table (fun i => .comp (branch i) g)) :=
+  dispatch_andThen_value_preserves
+
+example {X Y K I : Type u} {V : Type v} [DecidableEq K] :
+    ∀ (W : X → Prop) (D : ObservationFamily (Applied K Y) V) (key : X → K)
+      (table : KeyedBlocks K I) (branch : I → FnTerm X Y) (i : I),
+      (∀ x, W x → table.apply (key x) = .value i) →
+      PreservesOn W D (.dispatch key table branch) (.liftValue (branch i)) :=
+  dispatch_select_preserves
+
+example {X₁ X₂ Y₁ Y₂ : Type u} {V : Type v} :
+    ∀ (W : X₁ × X₂ → Prop) (D : ObservationFamily (Y₁ × Y₂) V)
+      (f : FnTerm X₁ Y₁) (g : FnTerm X₂ Y₂),
+      PreservesOn W D (.comp (.mapFst f) (.mapSnd g)) (.comp (.mapSnd g) (.mapFst f)) :=
+  commute_independent_preserves
+
+example {X Y Z : Type u} {V : Type v} {W : X → Prop} {D : ObservationFamily Z V}
+    {f f' : FnTerm X Y} (g : FnTerm Y Z) :
+    PreservesOn W (pullback g.eval D) f f' → PreservesOn W D (.comp f g) (.comp f' g) :=
+  comp_left_preserves g
+
+example {X Y Z : Type u} {V : Type v} {W : X → Prop} {W' : Y → Prop} {D : ObservationFamily Z V}
+    (f : FnTerm X Y) {g g' : FnTerm Y Z} :
+    (∀ x, W x → W' (f.eval x)) → PreservesOn W' D g g' → PreservesOn W D (.comp f g) (.comp f g') :=
+  comp_right_preserves f
+
+example {X Y Z R : Type u} :
+    ∀ (f : FnTerm X (Applied R Y)) (g : FnTerm Y (Applied R Z)) (x : X) (r : R),
+      f.eval x = .residual r → (FnTerm.andThen f g).eval x = .residual r :=
+  andThen_residual_short_circuit
+
+example {X Y : Type u} {V : Type v} :
+    ∀ (W : X → Prop) (D : ObservationFamily Y V) (t t' : FnTerm X Y),
+      PreservesOn W D t t' ↔ ∀ x, W x → ObsEquiv D (t.eval x) (t'.eval x) :=
+  preservesOn_iff_obsEquiv
+
+example :
+    ∃ (D : ObservationFamily Bool Unit) (t t' : FnTerm Unit Bool),
+      PreservesOn (fun _ => True) D t t' ∧ ∃ x, t.eval x ≠ t'.eval x :=
+  preservesOn_nontrivial_quotient
+
+example {X Y : Type u} {V : Type v} {W : X → Prop} {D : ObservationFamily Y V} {t t' : FnTerm X Y} :
+    PreservesOn W D t t' → ∀ x, W x → q D (t.eval x) = lift t'.eval D (q (pullback t'.eval D) x) :=
+  transform_final_observation
+
+example {X Y : Type u} {V : Type v} {W : X → Prop} {D : ObservationFamily Y V} {t t' : FnTerm X Y} :
+    PreservesOn W D t t' → ∀ {x y : X}, W x → W y →
+      (ObsEquiv (pullback t.eval D) x y ↔ ObsEquiv (pullback t'.eval D) x y) :=
+  transform_pullback_equiv
+
+example {X Y K I : Type u} [DecidableEq K] :
+    ∀ (key : X → K) (table : KeyedBlocks K I) (branch : I → FnTerm X Y) (x : X),
+      (FnTerm.dispatch key table branch).eval x = .residual (key x) ↔
+        ∀ b, b ∈ table.blocks key → ¬ b.region x :=
+  dispatch_residual_iff
+
+example {X Y : Type u} {W : X → Prop} {D : ObservationFamily Y Judgment} {t t' : FnTerm X Y} :
+    PreservesOn W D t t' → ∀ {x : X}, W x → ∀ {o : Y → Judgment}, o ∈ D →
+      (o (t.eval x) = .undetermined ↔ o (t'.eval x) = .undetermined) :=
+  transform_undetermined_iff
+
+example {X Y : Type u} {W : X → Prop} {D D' : ObservationFamily Y Judgment} {t t' : FnTerm X Y} :
+    ObservationFamilyRefines D D' → PreservesOn W D t t' → ∀ {x : X}, W x →
+      ∀ {o : Y → Judgment}, o ∈ D → o (t'.eval x) ≠ .undetermined →
+      ∃ o', o' ∈ D' ∧ o' (t.eval x) = o (t'.eval x) :=
+  transform_refines_determined
+
+example :
+    ∃ (table : KeyedBlocks Bool Bool) (branch : Bool → FnTerm Bool Nat)
+      (D : ObservationFamily (Applied Bool Nat) (Applied Bool Nat)),
+      ¬ Preserves D (.dispatch id table branch) (.liftValue (branch true)) :=
+  branch_prune_unsound_without_domain
+
+example :
+    ∀ (s : Sign), ¬ Preserves (D := [id])
+      (.external (fun (_ : Unit) => Judgment.determined s))
+      (.external (fun (_ : Unit) => Judgment.undetermined)) :=
+  determined_to_undetermined_not_preserves
+
+end TransformTypeChecks
 
 end NecoQuotient

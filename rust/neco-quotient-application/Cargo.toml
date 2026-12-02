@@ -7,4 +7,8 @@ license = "MIT"
 description = "鍵による有限の表で商上の適用を行い、範囲の外の入力には residual を返す"
 repository = "https://github.com/barineco/neco-quotient"
 
+[features]
+default = ["std"]
+std = []
+
 [dependencies]

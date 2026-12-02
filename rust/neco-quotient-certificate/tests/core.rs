@@ -157,14 +157,79 @@ mod admission_tests {
 
     #[test]
     fn accepted_certificate_builds_checked_with_expected_and_recomputed_map() {
-        let table = table();
-        let checked =
-            admit(&table, certificate(), expected(), "caller").expect("the fixture is admitted");
+        fn assert_value_traits<T: Clone + PartialEq + Eq>(_: &T) {}
+        let checked = {
+            let table = table();
+            admit(&table, certificate(), expected(), "caller").expect("the fixture is admitted")
+        };
+        assert_value_traits(&checked);
+        let cloned = checked.clone();
+        assert_eq!(checked, cloned);
         assert_eq!(checked.certificate(), &certificate());
         assert_eq!(checked.source(), &source());
         assert_eq!(checked.expected(), &expected());
         assert_eq!(checked.recomputed(), &digests());
+        assert_eq!(checked.rule_revision(), "rule@1");
+        assert_eq!(checked.provenance(), &"caller");
+        let (cert, exp, recomputed, provenance) = cloned.into_parts();
+        assert_eq!(cert, certificate());
+        assert_eq!(exp, expected());
+        assert_eq!(recomputed, digests());
+        assert_eq!(provenance, "caller");
         assert_eq!(checked.into_certificate(), certificate());
+    }
+
+    #[test]
+    fn checked_equality_distinguishes_provenance_and_survives_table_drop() {
+        let first = {
+            let table = table();
+            admit(&table, certificate(), expected(), "caller-a").expect("first admitted")
+        };
+        let second = {
+            let table = table();
+            admit(&table, certificate(), expected(), "caller-b").expect("second admitted")
+        };
+        assert_ne!(first, second);
+        assert_eq!(first.rule_revision(), second.rule_revision());
+        assert_eq!(first.provenance(), &"caller-a");
+        assert_eq!(second.provenance(), &"caller-b");
+    }
+
+    #[test]
+    fn admit_and_check_agree_on_matched_single_compound_and_unchecked_cases() {
+        let table = table();
+
+        let matched_cert = certificate();
+        let matched_checks = check(&table, &matched_cert, &expected(), "caller");
+        let checked = admit(&table, matched_cert, expected(), "caller").expect("matched");
+        assert!(matched_checks.all_matched());
+        assert_eq!(matched_checks.provenance(), checked.provenance());
+        assert_eq!(
+            matched_checks.origin().rule_revision,
+            checked.rule_revision()
+        );
+
+        let mut both_roots = certificate();
+        break_condition(&mut both_roots, Condition::Decode);
+        break_condition(&mut both_roots, Condition::Source);
+        let root_checks = check(&table, &both_roots, &expected(), "caller");
+        let root_mismatch = admit(&table, both_roots, expected(), "caller").unwrap_err();
+        assert!(!root_checks.all_matched());
+        assert_eq!(root_mismatch.checks(), &root_checks);
+        assert_eq!(root_mismatch.origin(), root_checks.origin());
+        assert_eq!(root_mismatch.provenance(), root_checks.provenance());
+
+        let mut compound = certificate();
+        break_condition(&mut compound, Condition::Coordinate);
+        break_condition(&mut compound, Condition::Observations);
+        break_condition(&mut compound, Condition::Digest);
+        break_condition(&mut compound, Condition::Residual);
+        let compound_checks = check(&table, &compound, &expected(), "caller");
+        let compound_mismatch = admit(&table, compound, expected(), "caller").unwrap_err();
+        assert!(!compound_checks.all_matched());
+        assert_eq!(compound_mismatch.checks(), &compound_checks);
+        assert_eq!(compound_mismatch.origin(), compound_checks.origin());
+        assert_eq!(compound_mismatch.provenance(), compound_checks.provenance());
     }
 
     #[test]

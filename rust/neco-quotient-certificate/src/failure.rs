@@ -1,5 +1,7 @@
-use std::fmt;
-use std::marker::PhantomData;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt;
+use core::marker::PhantomData;
 
 use crate::checks::{AdmissionChecks, Condition, Status};
 
@@ -135,4 +137,4 @@ impl<P> fmt::Display for Mismatch<P> {
     }
 }
 
-impl<P: fmt::Debug> std::error::Error for Mismatch<P> {}
+impl<P: fmt::Debug> core::error::Error for Mismatch<P> {}

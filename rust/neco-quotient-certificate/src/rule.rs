@@ -1,5 +1,8 @@
-use std::collections::BTreeSet;
-use std::fmt;
+use alloc::boxed::Box;
+use alloc::collections::BTreeSet;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt;
 
 use crate::certificate::{ProjectionDigests, SourceRef};
 
@@ -36,7 +39,7 @@ impl fmt::Display for DuplicateRule {
     }
 }
 
-impl std::error::Error for DuplicateRule {}
+impl core::error::Error for DuplicateRule {}
 
 impl<S, Rev, C, Obs, E> RuleTable<S, Rev, C, Obs, E> {
     pub fn new(entries: Vec<RuleEntry<S, Rev, C, Obs, E>>) -> Result<Self, DuplicateRule> {
@@ -64,6 +67,10 @@ impl<S, Rev, C, Obs, E> RuleTable<S, Rev, C, Obs, E> {
 
 #[cfg(test)]
 mod tests {
+    use alloc::boxed::Box;
+    use alloc::string::{String, ToString};
+    use alloc::vec;
+
     use super::{DuplicateRule, Rule, RuleEntry, RuleTable};
     use crate::certificate::{ProjectionDigests, SourceRef};
 

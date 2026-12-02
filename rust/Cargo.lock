@@ -14,7 +14,7 @@ version = "0.1.0"
 
 [[package]]
 name = "neco-quotient-certificate"
-version = "0.2.0"
+version = "0.3.0"
 
 [[package]]
 name = "neco-quotient-comparison-tests"
@@ -29,9 +29,10 @@ dependencies = [
 
 [[package]]
 name = "neco-quotient-encoding"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "neco-json",
+ "neco-quotient-certificate",
  "neco-sha2",
 ]
 

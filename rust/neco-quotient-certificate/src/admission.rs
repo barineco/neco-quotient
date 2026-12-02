@@ -1,5 +1,7 @@
-use std::collections::BTreeSet;
-use std::fmt::{Debug, Display};
+use alloc::collections::BTreeSet;
+use alloc::format;
+use alloc::string::{String, ToString};
+use core::fmt::{Debug, Display};
 
 use crate::certificate::{Certificate, Expected, ProjectionDigests, SourceRef};
 use crate::checked::Checked;
@@ -13,12 +15,12 @@ use crate::rule::{Rule, RuleTable};
 const TABLE_EXPECTATION: &str = "rule in table";
 
 #[allow(clippy::result_large_err, clippy::type_complexity)]
-pub fn admit<'t, S, Rev, C, Obs, R, E, P>(
-    table: &'t RuleTable<S, Rev, C, Obs, E>,
+pub fn admit<S, Rev, C, Obs, R, E, P>(
+    table: &RuleTable<S, Rev, C, Obs, E>,
     certificate: Certificate<S, Rev, C, Obs, R, E>,
     expected: Expected<S, Rev, C, Obs, R>,
     provenance: P,
-) -> Result<Checked<'t, S, Rev, C, Obs, R, E>, Mismatch<P>>
+) -> Result<Checked<S, Rev, C, Obs, R, E, P>, Mismatch<P>>
 where
     S: Eq + Display,
     Rev: Eq + Display,
@@ -27,10 +29,10 @@ where
     R: Eq + Debug,
     P: Clone,
 {
-    let (checks, recomputed) = evaluate(table, &certificate, &expected, provenance);
+    let (checks, recomputed) = evaluate(table, &certificate, &expected, provenance.clone());
     match recomputed {
         Some(recomputed) if checks.all_matched() => {
-            Ok(Checked::new(table, certificate, expected, recomputed))
+            Ok(Checked::new(certificate, expected, recomputed, provenance))
         }
         _ => Err(Mismatch::new(checks)),
     }

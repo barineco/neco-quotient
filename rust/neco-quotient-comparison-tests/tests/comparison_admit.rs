@@ -2,13 +2,11 @@ use std::collections::BTreeMap;
 
 use neco_quotient_certificate::{
     admit, check, AdmissionChecks, Certificate, CheckResult, Condition, ConditionFailure,
-    DigestScope as CoreDigestScope, Expected, Mismatch, Origin, Prerequisite, ProjectionDigest,
-    ProjectionDigests, ProjectionResult, ResidualSet, Rule, RuleTable, SourceChecks, SourceRef,
-    Status,
+    DigestScope, Expected, Mismatch, Origin, Prerequisite, ProjectionDigest, ProjectionDigests,
+    ProjectionResult, ResidualSet, Rule, RuleTable, SourceChecks, SourceRef, Status,
 };
 use neco_quotient_encoding::{
-    canonical_bytes, decode_canonical, normalize_residuals, sha256_hex, CertificateWire,
-    DigestScope as WireDigestScope, JsonValue, ProjectionDigestWire,
+    canonical_bytes, decode_canonical, normalize_residuals, sha256_hex, CertificateWire, JsonValue,
 };
 
 type Cert = Certificate<String, String, String, String, String, String>;
@@ -25,7 +23,7 @@ fn evidence_digests(text: &str) -> ProjectionDigests {
         "evidence".to_string(),
         ProjectionDigest {
             digest: sha256_hex(&bytes).expect("the evidence bytes have a SHA-256 digest"),
-            scope: CoreDigestScope::CrossLanguage("sha256".into()),
+            scope: DigestScope::CrossLanguage("sha256".into()),
         },
     )])
 }
@@ -130,35 +128,14 @@ fn source_of(object: &JsonValue) -> SourceRef<String, String> {
     }
 }
 
-fn core_digest(digest: &ProjectionDigestWire) -> ProjectionDigest {
-    let scope = match &digest.scope {
-        WireDigestScope::WithinRuntime(name) => CoreDigestScope::WithinRuntime(name.clone()),
-        WireDigestScope::CrossLanguage(name) => CoreDigestScope::CrossLanguage(name.clone()),
-    };
-    ProjectionDigest {
-        digest: digest.digest.clone(),
-        scope,
-    }
-}
-
-fn core_digests(digests: &BTreeMap<String, ProjectionDigestWire>) -> ProjectionDigests {
-    digests
-        .iter()
-        .map(|(name, digest)| (name.clone(), core_digest(digest)))
-        .collect()
-}
-
 fn certificate_from_value(value: &JsonValue) -> Cert {
     let wire = CertificateWire::from_value(value)
         .unwrap_or_else(|failure| panic!("certificate: {failure}"));
     Certificate {
-        rule_revision: wire.rule_revision.clone(),
-        source: SourceRef {
-            identity: wire.source.identity.clone(),
-            revision: wire.source.revision.clone(),
-        },
+        rule_revision: wire.rule_revision,
+        source: wire.source,
         coordinate: text(&wire.coordinate),
-        digests: core_digests(&wire.digests),
+        digests: wire.digests,
         residuals: ResidualSet::new(wire.residuals.iter().map(text)),
         observations: text(&wire.observations),
         evidence: text(&wire.evidence),
@@ -178,9 +155,9 @@ fn residual_set_api_certificate_of(row: &JsonValue) -> Cert {
         .map(|(name, digest)| {
             let scope = field(digest, "scope");
             let scope = if let Some(name) = scope.get("cross_language") {
-                CoreDigestScope::CrossLanguage(text(name))
+                DigestScope::CrossLanguage(text(name))
             } else if let Some(name) = scope.get("within_runtime") {
-                CoreDigestScope::WithinRuntime(text(name))
+                DigestScope::WithinRuntime(text(name))
             } else {
                 panic!("unknown digest scope");
             };
@@ -227,10 +204,10 @@ fn expected_of(row: &JsonValue) -> Exp {
     }
 }
 
-fn scope_json(scope: &CoreDigestScope) -> JsonValue {
+fn scope_json(scope: &DigestScope) -> JsonValue {
     match scope {
-        CoreDigestScope::WithinRuntime(name) => object(vec![("within_runtime", string(name))]),
-        CoreDigestScope::CrossLanguage(name) => object(vec![("cross_language", string(name))]),
+        DigestScope::WithinRuntime(name) => object(vec![("within_runtime", string(name))]),
+        DigestScope::CrossLanguage(name) => object(vec![("cross_language", string(name))]),
     }
 }
 

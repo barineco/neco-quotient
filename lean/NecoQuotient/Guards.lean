@@ -1,4 +1,5 @@
 import NecoQuotient.Certificate
+import NecoQuotient.Transform
 
 namespace NecoQuotient
 
@@ -41,5 +42,26 @@ private def sampleStatus (condition : Condition) : Bool :=
 
 #guard sampleStatus .coordinate && sampleStatus .observations && sampleStatus .residual
 #guard !sampleStatus .digest
+
+private def sampleDispatchTable : KeyedBlocks Bool Bool :=
+  { entries := [(true, true)], distinct := by decide }
+
+private def sampleDispatchBranch : Bool → FnTerm Bool Nat :=
+  fun _ => .external (fun _ => 1)
+
+/--
+error: Type mismatch
+  FnTerm.dispatch id sampleDispatchTable sampleDispatchBranch
+has type
+  FnTerm Bool (Applied Bool Nat)
+but is expected to have type
+  FnTerm Bool Nat
+-/
+#guard_msgs in
+example : FnTerm Bool Nat := FnTerm.dispatch id sampleDispatchTable sampleDispatchBranch
+
+#guard match (FnTerm.dispatch id sampleDispatchTable sampleDispatchBranch).eval false with
+  | .residual k => k == false
+  | .value _ => false
 
 end NecoQuotient

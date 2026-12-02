@@ -1,4 +1,6 @@
-use neco_quotient_application::{apply, keyed_blocks_of, Applied, DuplicateKey};
+use neco_quotient_application::{
+    apply, apply_ordered, keyed_blocks_of, ordered_blocks_of, Applied, DuplicateKey,
+};
 use neco_quotient_encoding::{canonical_bytes, decode_canonical, JsonValue};
 
 const CASES: &[u8] = include_bytes!("../../../comparison/quotient-application/cases.json");
@@ -106,6 +108,58 @@ fn outcomes_equal_lean_outcomes() {
     );
     assert_eq!(differences, 0);
     let computed: Vec<JsonValue> = cases.iter().map(outcome_of).collect();
+    assert_eq!(bytes_of(&JsonValue::Array(computed)), LEAN_OUTCOMES);
+}
+
+fn ordered_outcome_of(row: &JsonValue) -> JsonValue {
+    let entries: Vec<(String, String)> = field(row, "entries")
+        .as_array()
+        .expect("entries is an array")
+        .iter()
+        .map(|entry| (text(field(entry, "key")), text(field(entry, "value"))))
+        .collect();
+    let lookup = text(field(row, "lookup"));
+    let name = string(&text(field(row, "name")));
+    match ordered_blocks_of(entries) {
+        Err(DuplicateKey(key)) => object(vec![
+            ("name", name),
+            (
+                "construction",
+                object(vec![("kind", string("duplicate")), ("key", string(&key))]),
+            ),
+            ("application", JsonValue::Null),
+        ]),
+        Ok(blocks) => {
+            let applied = match apply_ordered(&blocks, &lookup) {
+                Applied::Value(value) => {
+                    object(vec![("kind", string("value")), ("value", string(value))])
+                }
+                Applied::Residual(key) => {
+                    object(vec![("kind", string("residual")), ("key", string(key))])
+                }
+            };
+            object(vec![
+                ("name", name),
+                (
+                    "construction",
+                    object(vec![
+                        ("kind", string("ok")),
+                        (
+                            "entries",
+                            JsonValue::Array(blocks.entries().iter().map(entry_json).collect()),
+                        ),
+                    ]),
+                ),
+                ("application", applied),
+            ])
+        }
+    }
+}
+
+#[test]
+fn ordered_outcomes_equal_lean_outcomes() {
+    let cases = rows(CASES);
+    let computed: Vec<JsonValue> = cases.iter().map(ordered_outcome_of).collect();
     assert_eq!(bytes_of(&JsonValue::Array(computed)), LEAN_OUTCOMES);
 }
 

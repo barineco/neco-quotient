@@ -1,3 +1,9 @@
+#![no_std]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LiveSet<I, B> {
     pub active_bases: Vec<B>,
@@ -185,6 +191,8 @@ pub fn judge_erasure_by<I: Clone, B: Clone, K, W, O: Eq + Clone, M: LiveMembersh
 
 #[cfg(test)]
 mod tests {
+    use alloc::vec;
+
     use super::*;
 
     type Id = &'static str;

@@ -1,4 +1,5 @@
-use std::collections::BTreeMap;
+use alloc::collections::BTreeMap;
+use alloc::string::String;
 
 use crate::certificate::ProjectionDigest;
 use crate::failure::stage::{Coordinate, Decode, Observations, Residual, Source};

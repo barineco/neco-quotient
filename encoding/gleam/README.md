@@ -1,6 +1,6 @@
 # neco_quotient_encoding ( Gleam )
 
-証明書の正規のバイト列を作り、JSON の値へ復号し、SHA-256 の値を返す Gleam の実装です。Rust の `neco-quotient-encoding` と同じ関数と型を持ち、同じ入力から同じバイト列と同じ失敗が得られます。
+証明書の正規のバイト列を作り、JSON の値へ復号し、SHA-256 の値を返す Gleam の実装です。正規 JSON の符号化と復号の層では Rust の `neco-quotient-encoding` と同じ関数と型を持ち、同じ入力から同じバイト列と同じ失敗が得られます。
 
 実行時は `gleam_stdlib` と `gleam_crypto` に依存します。証明書のパッケージ `neco_quotient_certificate` からは独立しています。
 
@@ -137,7 +137,7 @@ gleam format --check src test
 gleam build
 ```
 
-コマンド `gleam test` は、Rust のクレートの `tests/` と同じ命題の検査と、[comparison/canonical-encoding](../../comparison/canonical-encoding) の全件の比較を実行します。比較の入力と期待値に使う 2 つのファイル:
+コマンド `gleam test` は、正規 JSON の符号化と復号について Rust のクレートと同じ命題の検査と、[comparison/canonical-encoding](../../comparison/canonical-encoding) の全件の比較を実行します。比較の入力と期待値に使う 2 つのファイル:
 
 - `cases.json` ( 入力 )
 - `rust-outcomes.json` ( 期待値 )

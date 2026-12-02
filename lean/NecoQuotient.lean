@@ -11,3 +11,4 @@ import NecoQuotient.Resolver
 import NecoQuotient.Axioms
 import NecoQuotient.RuleTable
 import NecoQuotient.Retention
+import NecoQuotient.Transform
