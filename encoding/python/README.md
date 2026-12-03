@@ -4,7 +4,7 @@
 
 ## 導入
 
-Python 3.14 以降で動作します。リポジトリの `encoding/python` ディレクトリから導入します。
+Python 3.12 以降で動作します。リポジトリの `encoding/python` ディレクトリから導入します。
 
 ```bash
 pip install "git+https://github.com/barineco/neco-quotient.git#subdirectory=encoding/python"

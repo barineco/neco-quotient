@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neco-quotient-application"
-version = "0.1.0"
+version = "0.1.1"
 description = "鍵による有限の表で商上の適用を行い、範囲の外の入力には residual を返す"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 license = "MIT"
 
 [project.urls]

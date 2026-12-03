@@ -6,7 +6,7 @@
 
 ## 導入
 
-Python 3.14 以降で動作し、標準ライブラリのみに依存します。リポジトリの `python` ディレクトリから導入します。
+Python 3.12 以降で動作し、標準ライブラリのみに依存します。リポジトリの `python` ディレクトリから導入します。
 
 ```bash
 pip install "git+https://github.com/barineco/neco-quotient.git#subdirectory=python"
@@ -66,7 +66,7 @@ else:
 
 ## Python での表し方
 
-照合と表の構築の結果は直和型で表され、`isinstance` で区別します。
+照合と表の構築の結果は和で表され、`isinstance` で区別します。
 
 - 照合: `Checked` または `Mismatch`
 - 表の構築 `RuleTable.of`: 表または `DuplicateRule`

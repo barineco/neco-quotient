@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neco-quotient-retention"
-version = "0.1.0"
+version = "0.1.1"
 description = "宣言した利用、復元手段、観測から対象データの保持か実体化解除かを判定する"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 license = "MIT"
 
 [project.urls]

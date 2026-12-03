@@ -6,7 +6,7 @@
 
 ## 導入
 
-Python 3.14 以降で動作し、標準ライブラリのみに依存します。リポジトリの `application/python` ディレクトリから導入します。
+Python 3.12 以降で動作し、標準ライブラリのみに依存します。リポジトリの `application/python` ディレクトリから導入します。
 
 ```bash
 pip install "git+https://github.com/barineco/neco-quotient.git#subdirectory=application/python"

@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .canonical import _unpaired, canonical_bytes, normalize_residuals
 from .digest import sha256_hex
@@ -88,7 +88,7 @@ class CertificateWire:
             return Err(raised.failure)
 
     @staticmethod
-    def from_value(value: JsonValue) -> EncodingResult[CertificateWire]:
+    def from_value(value: JsonValue) -> EncodingResult["CertificateWire"]:
         try:
             return Ok(_from_value(value))
         except _Raised as raised:
